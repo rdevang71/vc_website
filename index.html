@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The VC Community | Home</title>
+    
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- ICONS -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* ==================================================================
+           GLOBAL STYLES 
+           ================================================================== */
+        :root {
+            --primary-green: #003f37;
+            --white: #ffffff;
+            --grey: #f0ece9;
+            --light-green: #16bda7;
+            --black: #000000;
+            --neon-green: #aded51;
+            --container-width: 1200px;
+            --header-height: 90px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--white); color: var(--black); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        .container { max-width: var(--container-width); margin: 0 auto; padding: 0 20px; }
+        
+        .btn { display: inline-block; padding: 10px 20px; border-radius: 4px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; text-align: center; font-size: 0.9rem; }
+        .btn-primary { background-color: var(--primary-green); color: var(--white); border: 2px solid var(--primary-green); }
+        .btn-primary:hover { background-color: var(--light-green); border-color: var(--light-green); color: var(--white); }
+        .btn-outline { background-color: transparent; color: var(--primary-green); border: 2px solid var(--primary-green); }
+        .btn-outline:hover { background-color: var(--primary-green); color: var(--white); }
+        .btn-neon { background-color: var(--neon-green); color: var(--primary-green); }
+        .btn-neon:hover { background-color: var(--light-green); color: var(--white); }
+
+        /* Header */
+        header { background-color: var(--white); height: var(--header-height); display: flex; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: var(--container-width); margin: 0 auto; padding: 0 20px; }
+        .logo { height: 60px; display: flex; align-items: center; }
+        .logo img { max-height: 100%; width: auto; }
+        .nav-menu { display: flex; gap: 25px; align-items: center; }
+        .nav-item { position: relative; }
+        .nav-link { font-weight: 500; color: var(--primary-green); padding: 10px 0; font-size: 0.95rem; cursor: pointer; }
+        .nav-link.active, .nav-link:hover { color: var(--light-green); }
+        .nav-link.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background-color: var(--neon-green); }
+        
+        /* Dropdown */
+        .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background-color: var(--white); min-width: 220px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-radius: 4px; padding: 10px 0; z-index: 1001; }
+        .dropdown-menu .dropdown-link { display: block; padding: 10px 20px; color: var(--primary-green); font-size: 0.9rem; }
+        .dropdown-menu .dropdown-link:hover { background-color: var(--grey); color: var(--light-green); }
+        .nav-item.has-dropdown:hover .dropdown-menu { display: block; }
+        .nav-actions { display: flex; align-items: center; gap: 15px; }
+        .hamburger { display: none; cursor: pointer; color: var(--primary-green); }
+
+        /* Footer */
+        footer { background-color: var(--primary-green); color: var(--white); padding: 60px 0 20px; margin-top: auto; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { color: var(--neon-green); margin-bottom: 20px; font-size: 1.2rem; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { color: #ccc; }
+        .footer-col ul li a:hover { color: var(--neon-green); }
+        .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-size: 0.9rem; color: #ccc; }
+
+        @media (max-width: 992px) {
+            .nav-menu { display: none; }
+            .hamburger { display: block; }
+            .nav-item.has-dropdown:hover .dropdown-menu { display: none; }
+            .nav-item.has-dropdown.open .dropdown-menu { display: block; position: static; box-shadow: none; padding-left: 20px; background-color: #fafafa; }
+        }
+
+        /* --- HOME STYLES --- */
+        .hero { background-color: var(--grey); padding: 100px 0; position: relative; overflow: hidden; }
+        .hero-content { max-width: 900px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+        .hero h1 { font-size: 3rem; color: var(--primary-green); margin-bottom: 25px; line-height: 1.2; font-weight: 700; }
+        .hero p { font-size: 1.15rem; margin-bottom: 35px; color: #444; max-width: 800px; margin-left: auto; margin-right: auto; }
+        .hero::before { content: ''; position: absolute; top: -50%; right: -10%; width: 600px; height: 600px; background-color: var(--neon-green); border-radius: 50%; opacity: 0.15; z-index: 0; }
+        .hero::after { content: ''; position: absolute; bottom: -20%; left: -10%; width: 400px; height: 400px; background-color: var(--light-green); border-radius: 50%; opacity: 0.1; z-index: 0; }
+        
+        .section { padding: 80px 0; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.5rem; color: var(--primary-green); margin-bottom: 15px; }
+        .section-title .line { width: 80px; height: 4px; background-color: var(--light-green); margin: 0 auto; }
+        
+        .objectives { background-color: var(--white); }
+        .objectives-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .objective-item { display: flex; align-items: flex-start; gap: 15px; }
+        .check-icon { color: var(--light-green); min-width: 24px; margin-top: 5px; }
+        .objective-text { font-size: 1.05rem; color: #333; }
+        
+        .benefits { background-color: var(--primary-green); color: var(--white); }
+        .benefits .section-title h2 { color: var(--white); }
+        .benefits .section-title .line { background-color: var(--neon-green); }
+        .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .benefit-card { background: rgba(255, 255, 255, 0.05); padding: 30px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.1); transition: transform 0.3s ease; }
+        .benefit-card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.1); }
+        .benefit-card h3 { color: var(--neon-green); margin-bottom: 15px; font-size: 1.3rem; }
+        .benefit-card p { font-size: 0.95rem; color: #e0e0e0; }
+
+        .committee { background-color: var(--grey); }
+        .committee-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; justify-content: center; }
+        .member-card { background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; transition: transform 0.3s ease; display: flex; flex-direction: column; }
+        .member-card:hover { transform: translateY(-5px); }
+        .member-img-wrapper { width: 100%; height: 250px; background-color: #ddd; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; }
+        .member-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .member-info { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .member-name { font-size: 1.2rem; font-weight: 700; color: var(--primary-green); margin-bottom: 5px; }
+        .member-role { font-size: 0.85rem; color: var(--light-green); margin-bottom: 15px; font-weight: 600; }
+        .linkedin-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background-color: #0077b5; color: white; padding: 8px 16px; border-radius: 4px; font-size: 0.85rem; font-weight: 500; text-decoration: none; width: 100%; transition: background 0.3s; }
+        .linkedin-btn:hover { background-color: #005582; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="Logos/primary logo.png" alt="VC Community Logo" onerror="this.style.display='none'; this.parentElement.innerText='VC COMMUNITY'">
+            </a>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+                    
+                    <li class="nav-item has-dropdown">
+                        <span class="nav-link" style="cursor: pointer; display: flex; align-items: center; gap: 4px;">
+                            Spotlight VC <i data-lucide="chevron-down" style="width: 14px;"></i>
+                        </span>
+                        <ul class="dropdown-menu">
+                            <li><a href="spotlight_vc.html" class="dropdown-link">Spotlight VC</a></li>
+                            <!-- LINKED TO UNDER CONSTRUCTION -->
+                            <li><a href="under_construction.html" class="dropdown-link">Previous Spotlight VC</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- LINKED TO UNDER CONSTRUCTION -->
+                    <li class="nav-item"><a href="under_construction.html" class="nav-link">Partners</a></li>
+                    <li class="nav-item"><a href="under_construction.html" class="nav-link">Contact Us</a></li>
+                    
+                    <li class="nav-item"><a href="member_apply.html" class="nav-link">Membership Application</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="member_login.html" class="btn btn-primary">Members Log In</a>
+                <i data-lucide="menu" class="hamburger"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>
+                    <img src="Logos/primary logo.png" alt="The VC Community" style="max-width: 400px; height: auto; margin: 0 auto 25px auto;">
+                </h1>
+                <p>The VC Community is a dedicated digital space created for venture capital funds to connect, collaborate, and grow together. It serves as a trusted platform where fund managers, partners, and investment professionals can exchange mandates, share deal flow, discuss market trends, and publish thought leadership.</p>
+                <div style="margin-top: 20px;">
+                    <a href="member_apply.html" class="btn btn-primary" style="margin-right: 15px;">Apply for Membership</a>
+                    <a href="spotlight_vc.html" class="btn btn-outline">Read Spotlight VC</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Objectives Section -->
+        <section class="section objectives">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Objectives of the Community</h2>
+                    <div class="line"></div>
+                </div>
+                <div class="objectives-list">
+                    <div class="objective-item">
+                        <i data-lucide="check-circle-2" class="check-icon"></i>
+                        <p class="objective-text">Create a central hub for VC funds to exchange mandates, co-investment opportunities, and deal referrals.</p>
+                    </div>
+                    <div class="objective-item">
+                        <i data-lucide="check-circle-2" class="check-icon"></i>
+                        <p class="objective-text">Enable sharing of timely updates on market trends, sectors, regulations, and fundraising activity.</p>
+                    </div>
+                    <div class="objective-item">
+                        <i data-lucide="check-circle-2" class="check-icon"></i>
+                        <p class="objective-text">Provide a platform for members to write and read expert columns, insights, and opinion pieces.</p>
+                    </div>
+                    <div class="objective-item">
+                        <i data-lucide="check-circle-2" class="check-icon"></i>
+                        <p class="objective-text">Strengthen collaboration among VC funds across geographies and investment stages.</p>
+                    </div>
+                    <div class="objective-item">
+                        <i data-lucide="check-circle-2" class="check-icon"></i>
+                        <p class="objective-text">Promote transparency, trust, and knowledge-sharing within the VC community.</p>
+                    </div>
+                    <div class="objective-item">
+                        <i data-lucide="check-circle-2" class="check-icon"></i>
+                        <p class="objective-text">Build a high-quality, curated network rather than an open, noisy social platform.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="section benefits">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Benefits of Membership</h2>
+                    <div class="line"></div>
+                </div>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <h3>Access to Quality Deal Flow</h3>
+                        <p>Discover curated mandates, co-investment opportunities, and referrals from trusted peers.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <h3>Stronger Network</h3>
+                        <p>Connect with fund managers, partners, and decision-makers across the VC ecosystem.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <h3>Thought Leadership</h3>
+                        <p>Publish columns, insights, and perspectives to build your personal and fund brand.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <h3>Market Intelligence</h3>
+                        <p>Stay updated on trends, fundraising activity, sector movements, and policy changes.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <h3>Collaboration Opportunities</h3>
+                        <p>Find partners for syndication, follow-on rounds, and cross-border deals.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <h3>Credibility and Visibility</h3>
+                        <p>Be part of a vetted community that signals seriousness and quality.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Committee Section -->
+        <section class="section committee">
+            <div class="container">
+                <div class="section-title">
+                    <h2>VC Community Committee</h2>
+                    <div class="line"></div>
+                </div>
+                
+                <div class="committee-grid">
+                    <!-- Member 1 -->
+                    <div class="member-card">
+                        <div class="member-img-wrapper">
+                            <img src="images/man.png" alt="Neeraj Vohra" onerror="this.src='https://placehold.co/400x400?text=NV'">
+                        </div>
+                        <div class="member-info">
+                            <div>
+                                <div class="member-name">Neeraj Vohra</div>
+                                <div class="member-role">Committee Member</div>
+                            </div>
+                            <a href="#" class="linkedin-btn">
+                                <i data-lucide="linkedin" style="width: 16px;"></i> Connect on LinkedIn
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Member 2 -->
+                    <div class="member-card">
+                        <div class="member-img-wrapper">
+                            <img src="images/man.png" alt="Gaurav Sahu" onerror="this.src='https://placehold.co/400x400?text=GS'">
+                        </div>
+                        <div class="member-info">
+                            <div>
+                                <div class="member-name">Gaurav Sahu</div>
+                                <div class="member-role">Committee Member</div>
+                            </div>
+                            <a href="#" class="linkedin-btn">
+                                <i data-lucide="linkedin" style="width: 16px;"></i> Connect on LinkedIn
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Member 3 -->
+                    <div class="member-card">
+                        <div class="member-img-wrapper">
+                            <img src="images/man.png" alt="Arun Hariharan" onerror="this.src='https://placehold.co/400x400?text=AH'">
+                        </div>
+                        <div class="member-info">
+                            <div>
+                                <div class="member-name">Arun Hariharan</div>
+                                <div class="member-role">Committee Member</div>
+                            </div>
+                            <a href="#" class="linkedin-btn">
+                                <i data-lucide="linkedin" style="width: 16px;"></i> Connect on LinkedIn
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Member 4 -->
+                    <div class="member-card">
+                        <div class="member-img-wrapper">
+                            <img src="images/woman.png" alt="Sudha Michel" onerror="this.src='https://placehold.co/400x400?text=SM'">
+                        </div>
+                        <div class="member-info">
+                            <div>
+                                <div class="member-name">Sudha Michel</div>
+                                <div class="member-role">Committee Member</div>
+                            </div>
+                            <a href="#" class="linkedin-btn">
+                                <i data-lucide="linkedin" style="width: 16px;"></i> Connect on LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>The VC Community</h4>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">A dedicated digital space for venture capital funds to connect, collaborate, and grow together.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="spotlight_vc.html">Spotlight VC</a></li>
+                        <li><a href="member_apply.html">Membership Application</a></li>
+                        <li><a href="under_construction.html">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="#">info@vccommunity.com</a></li>
+                        <li><a href="#">Global Network</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 The VC Community. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ICONS SCRIPT -->
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <script>
+        /* ==================================================================
+           MODULE: main.js
+           ================================================================== */
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+
+            if (hamburger) {
+                hamburger.addEventListener('click', () => {
+                    const isHidden = window.getComputedStyle(navMenu).display === 'none';
+                    if (isHidden) {
+                        navMenu.style.display = 'flex';
+                        navMenu.style.flexDirection = 'column';
+                        navMenu.style.position = 'absolute';
+                        navMenu.style.top = '90px'; /* Match header height */
+                        navMenu.style.left = '0';
+                        navMenu.style.width = '100%';
+                        navMenu.style.backgroundColor = 'var(--white)';
+                        navMenu.style.padding = '20px';
+                        navMenu.style.boxShadow = '0 5px 10px rgba(0,0,0,0.1)';
+                        navMenu.style.zIndex = '999';
+                    } else {
+                        navMenu.style.display = 'none';
+                    }
+                });
+            }
+
+            const dropdowns = document.querySelectorAll('.has-dropdown');
+            dropdowns.forEach(dropdown => {
+                const trigger = dropdown.querySelector('.nav-link');
+                trigger.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 992) {
+                        e.preventDefault(); 
+                        dropdown.classList.toggle('open');
+                        const menu = dropdown.querySelector('.dropdown-menu');
+                        menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

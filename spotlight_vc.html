@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The VC Community | Spotlight VC</title>
+    
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- ICONS -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* ==================================================================
+           GLOBAL STYLES (Same as Home Page)
+           ================================================================== */
+        :root {
+            --primary-green: #003f37;
+            --white: #ffffff;
+            --grey: #f0ece9;
+            --light-green: #16bda7;
+            --black: #000000;
+            --neon-green: #aded51;
+            --container-width: 1200px;
+            --header-height: 90px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--white); color: var(--black); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        .container { max-width: var(--container-width); margin: 0 auto; padding: 0 20px; }
+        
+        .btn { display: inline-block; padding: 10px 20px; border-radius: 4px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; text-align: center; font-size: 0.9rem; }
+        .btn-primary { background-color: var(--primary-green); color: var(--white); border: 2px solid var(--primary-green); }
+        .btn-primary:hover { background-color: var(--light-green); border-color: var(--light-green); color: var(--white); }
+        .btn-neon { background-color: var(--neon-green); color: var(--primary-green); }
+        .btn-neon:hover { background-color: var(--light-green); color: var(--white); }
+
+        /* Header */
+        header { background-color: var(--white); height: var(--header-height); display: flex; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: var(--container-width); margin: 0 auto; padding: 0 20px; }
+        .logo { height: 60px; display: flex; align-items: center; }
+        .logo img { max-height: 100%; width: auto; }
+        .nav-menu { display: flex; gap: 25px; align-items: center; }
+        .nav-item { position: relative; }
+        .nav-link { font-weight: 500; color: var(--primary-green); padding: 10px 0; font-size: 0.95rem; cursor: pointer; }
+        .nav-link.active, .nav-link:hover { color: var(--light-green); }
+        .nav-link.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background-color: var(--neon-green); }
+
+        /* Dropdown */
+        .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background-color: var(--white); min-width: 220px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-radius: 4px; padding: 10px 0; z-index: 1001; }
+        .dropdown-menu .dropdown-link { display: block; padding: 10px 20px; color: var(--primary-green); font-size: 0.9rem; }
+        .dropdown-menu .dropdown-link:hover { background-color: var(--grey); color: var(--light-green); }
+        .nav-item.has-dropdown:hover .dropdown-menu { display: block; }
+        
+        .nav-actions { display: flex; align-items: center; gap: 15px; }
+        .hamburger { display: none; cursor: pointer; color: var(--primary-green); }
+
+        /* Footer */
+        footer { background-color: var(--primary-green); color: var(--white); padding: 60px 0 20px; margin-top: auto; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { color: var(--neon-green); margin-bottom: 20px; font-size: 1.2rem; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { color: #ccc; }
+        .footer-col ul li a:hover { color: var(--neon-green); }
+        .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-size: 0.9rem; color: #ccc; }
+
+        @media (max-width: 992px) {
+            .nav-menu { display: none; }
+            .hamburger { display: block; }
+            .nav-item.has-dropdown:hover .dropdown-menu { display: none; }
+            .nav-item.has-dropdown.open .dropdown-menu { display: block; position: static; box-shadow: none; padding-left: 20px; background-color: #fafafa; }
+        }
+
+        /* ==================================================================
+           PAGE SPECIFIC STYLES: spotlight_vc.css
+           ================================================================== */
+        
+        .spotlight-hero {
+            background-color: var(--grey);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .spotlight-hero h1 {
+            color: var(--primary-green);
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .spotlight-hero p {
+            max-width: 800px;
+            margin: 0 auto;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .spotlight-content {
+            padding: 60px 0;
+            background-color: var(--white);
+        }
+
+        .interview-header {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 50px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .interview-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .interview-logo {
+            width: 250px;
+            height: 250px;
+            flex-shrink: 0;
+            background-color: #fafafa;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .interview-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .interview-meta h2 {
+            color: var(--primary-green);
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .interview-role {
+            color: var(--light-green);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .interview-details p {
+            color: #555;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .interview-details a {
+            color: var(--primary-green);
+            font-weight: 600;
+            border-bottom: 2px solid var(--neon-green);
+        }
+
+        .qa-block {
+            margin-bottom: 40px;
+        }
+
+        .question {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+
+        .answer {
+            font-size: 1.05rem;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        .highlight-box {
+            background-color: rgba(173, 237, 81, 0.15); /* Neon green tint */
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 5px solid var(--neon-green);
+            margin: 40px 0;
+        }
+
+        .highlight-box h3 {
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+
+        /* CTA at bottom */
+        .spotlight-cta {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid #eee;
+        }
+
+        .spotlight-cta h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-green);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="Logos/primary logo.png" alt="VC Community Logo" onerror="this.style.display='none'; this.parentElement.innerText='VC COMMUNITY'">
+            </a>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    
+                    <li class="nav-item has-dropdown">
+                        <span class="nav-link active" style="cursor: pointer; display: flex; align-items: center; gap: 4px;">
+                            Spotlight VC <i data-lucide="chevron-down" style="width: 14px;"></i>
+                        </span>
+                        <ul class="dropdown-menu">
+                            <li><a href="spotlight_vc.html" class="dropdown-link">Spotlight VC</a></li>
+                            <!-- LINKED TO UNDER CONSTRUCTION -->
+                            <li><a href="under_construction.html" class="dropdown-link">Previous Spotlight VC</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- LINKED TO UNDER CONSTRUCTION -->
+                    <li class="nav-item"><a href="under_construction.html" class="nav-link">Partners</a></li>
+                    <li class="nav-item"><a href="under_construction.html" class="nav-link">Contact Us</a></li>
+                    
+                    <li class="nav-item"><a href="member_apply.html" class="nav-link">Membership Application</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="member_login.html" class="btn btn-primary">Members Log In</a>
+                <i data-lucide="menu" class="hamburger"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="spotlight-hero">
+            <div class="container">
+                <h1>SPOTLIGHT VC: Inside the Minds of Venture Leaders</h1>
+                <p>A curated interview series bringing you candid conversations with top venture capitalists, fund founders, and ecosystem builders.</p>
+            </div>
+        </section>
+
+        <!-- Main Interview Content -->
+        <section class="spotlight-content">
+            <div class="container">
+                
+                <!-- Interviewee Header -->
+                <div class="interview-header">
+                    <div class="interview-logo">
+                        <!-- Photo of Person -->
+                        <img src="images/woman.png" alt="Sarah Jenkins" onerror="this.src='https://placehold.co/400x400?text=Profile+Photo'">
+                    </div>
+                    <div class="interview-meta">
+                        <h2>Sarah Jenkins</h2>
+                        <div class="interview-role">Managing Partner</div>
+                        
+                        <div class="interview-details">
+                            <p><strong>Fund:</strong> Bankers Helping Bankers Fund</p>
+                            <p><strong>Focus:</strong> Fintech, Banking Innovation, Financial Infrastructure</p>
+                            <p><strong>Website:</strong> <a href="http://www.bhbfundvc.com" target="_blank">www.bhbfundvc.com</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q&A -->
+                <div class="qa-block">
+                    <div class="question">Q1: What motivated you to start/invest through your fund?</div>
+                    <div class="answer">The fund was born from a simple idea: bankers learn best from other bankers. Many of us spent decades inside banks—running branches, managing risk, building products, and serving customers. We saw firsthand where the system works and where it struggles. Starting this fund was about turning that experience into action—backing founders who are solving real problems in financial services and creating a platform where bankers don’t just invest capital, but also contribute insight, mentorship, and industry access.</div>
+                </div>
+
+                <div class="qa-block">
+                    <div class="question">Q2: How do you source and evaluate mandates or deal flow in today’s market?</div>
+                    <div class="answer">Our biggest advantage is our network. We source deals through bankers, founders, operators, and industry partners who trust our judgment. We focus heavily on fintech, regtech, payments, lending, core banking, and financial infrastructure. Evaluation starts with a simple question: does this solve a real problem for banks or their customers? Then we look at team quality, product-market fit, regulatory readiness, and scalability. We also lean on our banker network to test ideas in the real world before making decisions.</div>
+                </div>
+
+                <div class="qa-block">
+                    <div class="question">Q3: What trend in technology or business are you most excited about right now — and why?</div>
+                    <div class="answer">We’re most excited about technology that makes banking more efficient, compliant, and customer-friendly at the same time. That includes AI in risk and compliance, embedded finance, real-time payments, open banking, and tools that help community and mid-sized banks compete with larger players. The macro tailwind is clear: customers expect digital-first experiences, and regulators expect better controls—technology is the bridge between the two.</div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Key Insight</h3>
+                    <p>"We stay anchored in our core thesis—backing solutions that improve financial services—but remain flexible on how that plays out. Conviction comes from understanding banking deeply."</p>
+                </div>
+
+                <div class="qa-block">
+                    <div class="question">Q4: How do you balance conviction in your thesis versus adapting to new opportunities?</div>
+                    <div class="answer">We stay anchored in our core thesis—backing solutions that improve financial services—but remain flexible on how that plays out. Conviction comes from understanding banking deeply. Flexibility comes from listening to founders, customers, and the market. We review our assumptions regularly, track what’s working in portfolio companies, and aren’t afraid to evolve our focus if new technologies or models better serve our mission.</div>
+                </div>
+
+                <div class="qa-block">
+                    <div class="question">Q5: What’s the most valuable piece of advice you’d share with emerging fund managers?</div>
+                    <div class="answer">Build your fund around a real edge. Don’t try to be everything to everyone. Your edge could be sector knowledge, operator experience, geography, or community. Also, invest in relationships early—LPs, founders, and co-investors all matter. And finally, run your fund like a business: strong operations, clear communication, and disciplined decision-making matter just as much as picking great deals.</div>
+                </div>
+
+                <div class="qa-block">
+                    <div class="question">Q6: How do you see the VC community evolving over the next 3–5 years?</div>
+                    <div class="answer">We’ll see more specialization—funds built around deep expertise rather than broad themes. Collaboration will increase, with more syndication and community-driven investing. Geography will matter less as networks go global, but local knowledge will still be critical. Most importantly, value-add will become non-negotiable: founders will choose investors not just for capital, but for access, insight, and real operational support.</div>
+                </div>
+
+                <!-- CTA Section -->
+                <div class="spotlight-cta">
+                    <h3>Want to be featured or nominate a peer?</h3>
+                    <p style="margin-bottom: 30px;">We are always looking for thoughtful VCs to share their story.</p>
+                    <a href="member_apply.html" class="btn btn-neon">APPLY NOW</a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>The VC Community</h4>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">A dedicated digital space for venture capital funds to connect, collaborate, and grow together.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="spotlight_vc.html">Spotlight VC</a></li>
+                        <li><a href="member_apply.html">Membership Application</a></li>
+                        <li><a href="under_construction.html">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="#">info@vccommunity.com</a></li>
+                        <li><a href="#">Global Network</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 The VC Community. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ICONS SCRIPT -->
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <script>
+        /* ==================================================================
+           MODULE: main.js
+           ================================================================== */
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+
+            if (hamburger) {
+                hamburger.addEventListener('click', () => {
+                    const isHidden = window.getComputedStyle(navMenu).display === 'none';
+                    if (isHidden) {
+                        navMenu.style.display = 'flex';
+                        navMenu.style.flexDirection = 'column';
+                        navMenu.style.position = 'absolute';
+                        navMenu.style.top = '90px';
+                        navMenu.style.left = '0';
+                        navMenu.style.width = '100%';
+                        navMenu.style.backgroundColor = 'var(--white)';
+                        navMenu.style.padding = '20px';
+                        navMenu.style.boxShadow = '0 5px 10px rgba(0,0,0,0.1)';
+                        navMenu.style.zIndex = '999';
+                    } else {
+                        navMenu.style.display = 'none';
+                    }
+                });
+            }
+
+            const dropdowns = document.querySelectorAll('.has-dropdown');
+            dropdowns.forEach(dropdown => {
+                const trigger = dropdown.querySelector('.nav-link');
+                trigger.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 992) {
+                        e.preventDefault();
+                        dropdown.classList.toggle('open');
+                        const menu = dropdown.querySelector('.dropdown-menu');
+                        menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
